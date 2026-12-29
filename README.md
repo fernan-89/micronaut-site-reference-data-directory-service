@@ -17,13 +17,13 @@ three levels deep under a Site, but persisted as one embedded document per Site 
 top-level collections (ADR-030). Every Site is scoped to an Organisation from the Party Reference
 Data Directory (`X-Tenant-Id`) and receives its sovereign UUID from the Hash Token Registry.
 
-Built with Java 21 and Micronaut 4.4.2 on a strict Hexagonal Architecture and a fully reactive
+Built with Java 25 and Micronaut 5 on a strict Hexagonal Architecture and a fully reactive
 stack (Project Reactor, reactive MongoDB driver).
 
 ## Technology Stack
 
-* **Runtime:** Java 21 LTS
-* **Framework:** Micronaut 4.4.2 (AOT optimized, reflection-free DI and Serde)
+* **Runtime:** Java 25 LTS
+* **Framework:** Micronaut 5 (AOT optimized, reflection-free DI and Serde)
 * **Reactive Engine:** Project Reactor (Mono / Flux)
 * **Persistence:** Reactive MongoDB (`thinklab_site_db`, collection `sites`), BSON UUID standard representation, a sparse `2dsphere` index on the derived GeoJSON location and a compound `(organisationId, status)` index (ADR-031)
 * **Observability:** W3C Trace Context, SLF4J/Logback, Reactor MDC bridge
