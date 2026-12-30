@@ -39,7 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * The Site aggregate through {@link SiteRepository} against a real MongoDB: three-level nested
  * Building/Room/Rack writes via arrayFilters, the derived GeoJSON location, tenant-scoped filtering,
  * not-found handling, the database taken from {@code mongodb.uri}, and the geospatial/tenant-status
- * indexes created by {@link SiteIndexInitializer} at startup.
+ * indexes the kit creates at startup.
  */
 @MicronautTest(packages = "com.thinklab", transactional = false)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)

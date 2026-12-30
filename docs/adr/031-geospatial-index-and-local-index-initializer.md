@@ -38,3 +38,7 @@ raw-driver adapters at all, and cannot express a `2dsphere` index type even if i
 - Negative: a second raw-driver service now duplicates the same "local index initializer" boilerplate
   instead of sharing it. Acceptable for now (two occurrences); a third would be the trigger to
   reconsider generalizing this into the kit.
+
+## Update (kit 0.10.0)
+The kit now creates any index that a service declares, a `2dsphere` one included (kit ADR-012). The local listener is gone: `SiteIndexes`
+declares the same two indexes, with the same names, and the kit creates them at startup. What the index is and why has not changed.
