@@ -16,6 +16,7 @@ import com.thinklab.domain.model.Site.Room;
 import com.thinklab.domain.model.Site.SiteStatus;
 import com.thinklab.infrastructure.adapter.out.persistence.entity.SiteDocument;
 import com.thinklab.infrastructure.adapter.out.persistence.entity.SiteDocument.SitePersistenceMapper;
+import com.thinklab.kit.data.ServiceDatabase;
 import org.bson.BsonObjectId;
 import org.bson.conversions.Bson;
 import org.bson.types.ObjectId;
@@ -32,7 +33,6 @@ import reactor.test.StepVerifier;
 import java.util.List;
 import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.lenient;
@@ -57,7 +57,7 @@ class SiteMongoRepositoryAdapterTest {
         lenient().when(mongoClient.getDatabase("thinklab_site_db")).thenReturn(mongoDatabase);
         lenient().when(mongoDatabase.getCollection("sites", SiteDocument.class)).thenReturn(mongoCollection);
         lenient().when(mongoCollection.withCodecRegistry(any())).thenReturn(mongoCollection);
-        adapter = new SiteMongoRepositoryAdapter(mongoClient, "mongodb://localhost:27017/thinklab_site_db");
+        adapter = new SiteMongoRepositoryAdapter(new ServiceDatabase(mongoClient, "mongodb://localhost:27017/thinklab_site_db"));
 
         siteId = UUID.randomUUID();
         organisationId = UUID.randomUUID();
@@ -65,14 +65,12 @@ class SiteMongoRepositoryAdapterTest {
     }
 
     @Test
-    @DisplayName("the database falls back to the default name when the URI has none")
-    void databaseFallback() {
-        lenient().when(mongoClient.getDatabase("thinklab_site_db")).thenReturn(mongoDatabase);
-        SiteMongoRepositoryAdapter fallbackAdapter = new SiteMongoRepositoryAdapter(mongoClient, "mongodb://localhost:27017");
+    @DisplayName("a create answers what it stored")
+    void createAnswersWhatItStored() {
         when(mongoCollection.insertOne(any(SiteDocument.class)))
                 .thenReturn(Mono.just(InsertOneResult.acknowledged(new BsonObjectId(new ObjectId()))));
 
-        StepVerifier.create(fallbackAdapter.create(site)).expectNext(site).verifyComplete();
+        StepVerifier.create(adapter.create(site)).expectNext(site).verifyComplete();
     }
 
     @Test
