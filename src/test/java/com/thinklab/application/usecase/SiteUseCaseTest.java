@@ -22,6 +22,7 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -50,9 +51,20 @@ class SiteUseCaseTest {
         InitiateSiteUseCase useCase = new InitiateSiteUseCase(hashServicePort, siteRepository);
         CreateSiteRequest request = new CreateSiteRequest(organisationId, "HQ", "addr", "city", "country", "zip", "tz", 1.0, 2.0);
 
-        StepVerifier.create(useCase.execute(request))
+        StepVerifier.create(useCase.execute(organisationId, request))
                 .assertNext(res -> assertEquals(siteId, res.id()))
                 .verifyComplete();
+    }
+
+    @Test
+    @DisplayName("InitiateSiteUseCase refuses a body that names another organisation, and creates nothing")
+    void initiateForAnotherOrganisation() {
+        CreateSiteRequest request = new CreateSiteRequest(UUID.randomUUID(), "HQ", "addr", "city", "country", "zip", "tz", 1.0, 2.0);
+
+        StepVerifier.create(new InitiateSiteUseCase(hashServicePort, siteRepository).execute(organisationId, request))
+                .verifyError(IllegalArgumentException.class);
+
+        verifyNoInteractions(hashServicePort, siteRepository);
     }
 
     @Test

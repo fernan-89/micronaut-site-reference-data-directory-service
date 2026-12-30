@@ -87,6 +87,7 @@ Example:
 ```bash
 curl -X POST http://localhost:8087/site-reference-data-directory/v1/initiate \
   -H "Content-Type: application/json" \
+  -H "X-Tenant-Id: 6f1c7a52-3d0b-4a44-9c3e-0a7d1f6e2b10" \
   -H "X-Executor: admin-user-01" \
   -d '{"organisationId":"6f1c7a52-3d0b-4a44-9c3e-0a7d1f6e2b10","siteName":"HQ","address":"1 Main St","city":"Lisbon","country":"PT","zipCode":"1000-001","timezone":"Europe/Lisbon","latitude":38.72,"longitude":-9.14}'
 ```

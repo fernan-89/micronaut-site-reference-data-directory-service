@@ -10,6 +10,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import reactor.core.publisher.Mono;
 
+import java.util.UUID;
+
 /**
  * Orchestrates the business flow for Site creation (BIAN Behavior Qualifier: {@code initiate}).
  */
@@ -26,8 +28,12 @@ public class InitiateSiteUseCase {
         this.siteRepository = siteRepository;
     }
 
-    public Mono<SiteResponse> execute(CreateSiteRequest request) {
-        log.info("[USE CASE] Initiating site creation for organisation: {}", request.organisationId());
+    /** The site belongs to {@code organisationId}, the caller's: a request that names another organisation is refused (ADR-033). */
+    public Mono<SiteResponse> execute(UUID organisationId, CreateSiteRequest request) {
+        if (!request.organisationId().equals(organisationId)) {
+            return Mono.error(new IllegalArgumentException("The organisation in the body is not the one that makes the request."));
+        }
+        log.info("[USE CASE] Initiating site creation for organisation: {}", organisationId);
 
         return hashServicePort.generateSovereignId("site-creation")
                 .map(sovereignId -> SiteMapper.toDomain(request, sovereignId))
