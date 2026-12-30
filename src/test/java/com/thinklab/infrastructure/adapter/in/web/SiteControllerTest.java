@@ -80,9 +80,9 @@ class SiteControllerTest {
     @DisplayName("initiate returns 201 Created")
     void initiate() {
         CreateSiteRequest request = new CreateSiteRequest(organisationId, "HQ", "addr", "city", "country", "zip", "tz", 1.0, 2.0);
-        when(initiateSiteUseCase.execute(request)).thenReturn(Mono.just(sample));
+        when(initiateSiteUseCase.execute(UUID.fromString(TENANT), request)).thenReturn(Mono.just(sample));
 
-        StepVerifier.create(controller.initiate(EXECUTOR, request))
+        StepVerifier.create(controller.initiate(TENANT, EXECUTOR, request))
                 .assertNext(response -> assertEquals(HttpStatus.CREATED, response.getStatus()))
                 .verifyComplete();
     }

@@ -91,12 +91,13 @@ public class SiteController {
     /** Behavior Qualifier: {@code initiate}. Creates a new Site Control Record. */
     @Post("/initiate")
     public Mono<HttpResponse<SiteResponse>> initiate(
+            @Header(TENANT_HEADER) @NotBlank String tenantId,
             @Header(EXECUTOR_HEADER) @NotBlank String executor,
             @Body @Valid CreateSiteRequest request
     ) {
         log.info("[ACTION: INITIATE_SITE] [EXECUTOR: {}] Received request to create site: {}", executor, request.siteName());
 
-        return initiateSiteUseCase.execute(request).map(HttpResponse::created);
+        return initiateSiteUseCase.execute(UUID.fromString(tenantId), request).map(HttpResponse::created);
     }
 
     /** Behavior Qualifier: {@code retrieve}. Fetches a single Site by UUID. */

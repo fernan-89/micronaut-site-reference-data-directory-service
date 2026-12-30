@@ -8,6 +8,8 @@ Every route of a site (and of the buildings, rooms and racks under it) that take
 
 ## Decision
 - Every route that takes a site id takes `X-Tenant-Id` (required, 400 if blank) and finds the site only in that tenant: another tenant's site is the same as none (404 `SiteNotFoundException`). The repository has no unscoped `findById` any more.
+- `initiate` too (2026-12-30): it takes `X-Tenant-Id`, and the `organisationId` of the body has to be that organisation,
+  or the answer is a 400. It was the one route of the service that did not read the header.
 - The writes that go straight to the store by id (`update`, `building/initiate`) first load the site in the caller's tenant and write only if it is there: the organisation of a site never changes, so checking first is enough.
 
 ## Consequences

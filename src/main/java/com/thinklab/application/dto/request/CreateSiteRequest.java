@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotNull;
 
 /**
  * DTO for Site Creation Request (BIAN Behavior Qualifier: {@code initiate}).
- * Acts as a protective barrier to the Domain Layer.
+ * Acts as a protective barrier to the Domain Layer. {@code organisationId} has to be the organisation of the {@code X-Tenant-Id} header (ADR-033).
  */
 @Serdeable
 public record CreateSiteRequest(
